@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs" data-lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Nenalezeno — ChodLabs</title>
+  <meta name="description" content="Požadovaná stránka nebyla nalezena.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
+  <link rel="stylesheet" href="/chodlabs-preview-clean/assets/css/style.css?v=chl03b">
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-surface: #f5f5f7;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border-subtle: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+    html[data-theme="dark"] {
+      --bg-canvas: #0d1117;
+      --bg-surface: #161b22;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --border-subtle: #262c36;
+      --accent: #4b91f1;
+      --accent-hover: #60a5fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-canvas: #0d1117;
+        --bg-surface: #161b22;
+        --text-primary: #f3f4f6;
+        --text-secondary: #9ca3af;
+        --border-subtle: #262c36;
+        --accent: #4b91f1;
+        --accent-hover: #60a5fa;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-hyphens: none;
+      hyphens: none;
+      overflow-wrap: break-word;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-wrap {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-controls { display: flex; align-items: center; gap: 10px; }
+    .lang-selector {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+    .lang-btn {
+      padding: 4px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .theme-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    main { flex: 1; display: flex; align-items: center; }
+    .hero { width: 100%; padding: 80px 0; text-align: center; }
+    .hero-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .gradient-text {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      max-width: 600px;
+      margin: 0 auto 32px;
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: var(--text-on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 28px 0;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; flex-direction: row; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); }
+    .preview-banner { --color-accent: var(--accent-tonal-text); }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 56px 0; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="preview-banner" role="status">
+  <div class="container preview-banner-inner">
+    <span class="preview-badge">TESTOVACÍ NÁHLED / PREVIEW</span>
+    <span class="preview-text">Web a aplikace jsou připravovány k vydání. &bull; Applications are being prepared for release.</span>
+  </div>
+</div>
+  <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/chodlabs-preview-clean/cs/index.html" class="brand-link" aria-label="ChodLabs">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="clg" x1="4" y1="28" x2="28" y2="4" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="55%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 9.5A10.5 10.5 0 1 0 24 22.5" stroke="url(#clg)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="24" cy="9.5" r="2.5" fill="#06b6d4"/>
+        </svg>
+        <span>ChodLabs</span>
+      </a>
+      <div class="nav-controls">
+        <div class="lang-selector" role="group" aria-label="Jazyk">
+          <a href="/chodlabs-preview-clean/cs/index.html" class="lang-btn" hreflang="cs" lang="cs" aria-label="CS – Čeština">CS</a>
+          <a href="/chodlabs-preview-clean/en/index.html" class="lang-btn" hreflang="en" lang="en" aria-label="EN – English">EN</a>
+          <a href="/chodlabs-preview-clean/de/index.html" class="lang-btn" hreflang="de" lang="de" aria-label="DE – Deutsch">DE</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Přepnout režim zobrazení">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">Chyba 404</div>
+        <h1 class="hero-title">Stránka <span class="gradient-text">nenalezena</span></h1>
+        <p class="hero-subtitle">Omlouváme se, ale požadovaná adresa na webu ChodLabs neexistuje nebo byla přesunuta.</p>
+        <div class="hero-actions">
+          <a href="/chodlabs-preview-clean/cs/index.html" class="btn btn-primary">Návrat na úvodní stránku</a>
+          <a href="/chodlabs-preview-clean/cs/apps/index.html" class="btn btn-secondary">Katalog aplikací</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 ChodLabs. Všechna práva vyhrazena. &bull; Lokální zpracování bez telemetrie</div>
+      <div class="footer-links">
+        <a href="/chodlabs-preview-clean/cs/index.html">Domů</a>
+        <a href="/chodlabs-preview-clean/cs/apps/index.html">Aplikace</a>
+        <a href="/chodlabs-preview-clean/cs/support/index.html">Centrum podpory</a>
+        <a href="/chodlabs-preview-clean/cs/about/index.html">O ChodLabs</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/chodlabs-preview-clean/assets/js/main.js?v=chl03b"></script>
+</body>
+</html>
