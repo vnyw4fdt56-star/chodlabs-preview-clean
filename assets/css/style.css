@@ -1170,6 +1170,8 @@ main {
 
 .product-gallery-grid--wide { --gallery-minimum: 380px; }
 
+#doktorreport-gallery .product-gallery-grid { --gallery-minimum: 300px; }
+
 .product-gallery-frame {
   display: flex;
   flex-direction: column;
